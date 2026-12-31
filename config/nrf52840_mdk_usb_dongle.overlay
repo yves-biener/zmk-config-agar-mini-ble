@@ -1,0 +1,36 @@
+// Makerdiary UF2 + MBR layout, without SoftDevice.
+// https://github.com/makerdiary/nrf52840-mdk-usb-dongle/blob/main/boards/makerdiary/nrf52840_dongle/nrf52840_partition_uf2_nosd.dtsi
+/ {
+    chosen {
+        zephyr,code-partition = &code_partition;
+    };
+};
+
+&flash0 {
+    /delete-node/ partitions;
+
+    partitions {
+        compatible = "fixed-partitions";
+        #address-cells = <1>;
+        #size-cells = <1>;
+
+        partition@0 {
+            label = "MBR";
+            reg = <0x00000000 0x00001000>;
+            read-only;
+        };
+        code_partition: partition@1000 {
+            label = "application";
+            reg = <0x00001000 0x000d3000>;
+        };
+        storage_partition: partition@d4000 {
+            label = "storage";
+            reg = <0x000d4000 0x00020000>;
+        };
+        boot_partition: partition@f4000 {
+            label = "UF2";
+            reg = <0x000f4000 0x0000c000>;
+            read-only;
+        };
+    };
+};

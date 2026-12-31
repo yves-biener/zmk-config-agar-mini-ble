@@ -1,7 +1,6 @@
 # Copyright (c) 2020 The ZMK Contributors
 # SPDX-License-Identifier: MIT
 
-# all use the same settings. remove #if
 if SHIELD_AGAR_MINI_DONGLE
 
 config ZMK_KEYBOARD_NAME
@@ -25,6 +24,3 @@ config BT_MAX_PAIRED
     default 3
 
 endif
-
-# config LED
-#     default y

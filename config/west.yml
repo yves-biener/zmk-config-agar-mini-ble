@@ -9,7 +9,7 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      revision: v0.3  # Match the workflow and the legacy Klink board definition.
       import: app/west.yml
     - name: zmk-keyboards-klink
       remote: yangdigi

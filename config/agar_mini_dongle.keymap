@@ -1,0 +1,2 @@
+// The central processes key events using the same layout as the keyboard.
+#include "agar_mini_ble.keymap"
